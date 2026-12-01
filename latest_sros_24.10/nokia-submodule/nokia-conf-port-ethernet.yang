@@ -675,8 +675,14 @@ submodule nokia-conf-port-ethernet {
 
                         leaf low-priority-defect {
                             type enumeration {
-                                enum all-def                        { value 1; }
-                                enum mac-rem-err-xcon               { value 2; }
+                                enum all-def {
+                                    value 1;
+                                    description "Generate AIS frame for any defect in CCM state machine";
+                                }
+                                enum mac-rem-err-xcon {
+                                    value 2;
+                                    description "Generate AIS frame for def-mac-status defect or higher";
+                                }
                             }
                             default "all-def";
                             description "Lowest priority defect allowed to generate fault alarm";
@@ -895,8 +901,14 @@ submodule nokia-conf-port-ethernet {
 
                 leaf code-type {
                     type enumeration {
-                        enum sonet                          { value 2; }
-                        enum sdh                            { value 3; }
+                        enum sonet {
+                            value 2;
+                            description "G.781 Option I compliant network";
+                        }
+                        enum sdh {
+                            value 3;
+                            description "G.781 Option II compliant network";
+                        }
                     }
                     default "sdh";
                     description "Encoding type of SSMs";

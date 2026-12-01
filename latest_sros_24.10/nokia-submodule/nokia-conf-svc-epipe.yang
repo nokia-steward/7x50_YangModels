@@ -53,7 +53,7 @@ submodule nokia-conf-svc-epipe {
          This specification is supplied `as is', and Nokia makes no warranty,
          either express or implied, as to the use, operation, condition, or performance
          of the specification.";
-    revision "2024-12-02";
+    revision "2026-08-14";
 
     grouping conf-svc-epipe {
         list epipe {
@@ -765,9 +765,18 @@ submodule nokia-conf-svc-epipe {
 
                 leaf force-vc-forwarding {
                     type enumeration {
-                        enum vlan                           { value 1; }
-                        enum qinq-c-tag-c-tag               { value 2; }
-                        enum qinq-s-tag-c-tag               { value 3; }
+                        enum vlan {
+                            value 1;
+                            description "Push VLAN ID and 802.1p bits of service-delimiting qtag";
+                        }
+                        enum qinq-c-tag-c-tag {
+                            value 2;
+                            description "Push two tags identical to inner service-delimiting tag";
+                        }
+                        enum qinq-s-tag-c-tag {
+                            value 3;
+                            description "Push two tags based on QinQ service-delimiting values";
+                        }
                     }
                     description "VLAN tag processing action";
                 }
@@ -1272,8 +1281,14 @@ submodule nokia-conf-svc-epipe {
 
                             leaf low-priority-defect {
                                 type enumeration {
-                                    enum all-def                        { value 1; }
-                                    enum mac-rem-err-xcon               { value 2; }
+                                    enum all-def {
+                                        value 1;
+                                        description "Generate AIS frame for any defect in CCM state machine";
+                                    }
+                                    enum mac-rem-err-xcon {
+                                        value 2;
+                                        description "Generate AIS frame for def-mac-status defect or higher";
+                                    }
                                 }
                                 default "all-def";
                                 description "Lowest priority defect allowed to generate fault alarm";
@@ -3849,8 +3864,14 @@ submodule nokia-conf-svc-epipe {
 
                             leaf low-priority-defect {
                                 type enumeration {
-                                    enum all-def                        { value 1; }
-                                    enum mac-rem-err-xcon               { value 2; }
+                                    enum all-def {
+                                        value 1;
+                                        description "Generate AIS frame for any defect in CCM state machine";
+                                    }
+                                    enum mac-rem-err-xcon {
+                                        value 2;
+                                        description "Generate AIS frame for def-mac-status defect or higher";
+                                    }
                                 }
                                 default "all-def";
                                 description "Lowest priority defect allowed to generate fault alarm";

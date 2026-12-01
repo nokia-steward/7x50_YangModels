@@ -66,7 +66,7 @@ submodule nokia-conf-svc-vpls {
          This specification is supplied `as is', and Nokia makes no warranty,
          either express or implied, as to the use, operation, condition, or performance
          of the specification.";
-    revision "2026-03-27";
+    revision "2026-08-14";
 
     grouping conf-svc-vpls {
         list vpls {
@@ -2570,6 +2570,7 @@ submodule nokia-conf-svc-vpls {
                         description "supported on managed vpls service";
                     }
                     key "mst-inst-number";
+                    max-elements 15;
                     description "Enter the mst-instance list instance";
 
                     leaf mst-inst-number {
@@ -4643,9 +4644,18 @@ submodule nokia-conf-svc-vpls {
 
                 leaf force-vc-forwarding {
                     type enumeration {
-                        enum vlan                           { value 1; }
-                        enum qinq-c-tag-c-tag               { value 2; }
-                        enum qinq-s-tag-c-tag               { value 3; }
+                        enum vlan {
+                            value 1;
+                            description "Push VLAN ID and 802.1p bits of service-delimiting qtag";
+                        }
+                        enum qinq-c-tag-c-tag {
+                            value 2;
+                            description "Push two tags identical to inner service-delimiting tag";
+                        }
+                        enum qinq-s-tag-c-tag {
+                            value 3;
+                            description "Push two tags based on QinQ service-delimiting values";
+                        }
                     }
                     description "VLAN tag processing action";
                 }
@@ -6092,8 +6102,14 @@ submodule nokia-conf-svc-vpls {
 
                             leaf low-priority-defect {
                                 type enumeration {
-                                    enum all-def                        { value 1; }
-                                    enum mac-rem-err-xcon               { value 2; }
+                                    enum all-def {
+                                        value 1;
+                                        description "Generate AIS frame for any defect in CCM state machine";
+                                    }
+                                    enum mac-rem-err-xcon {
+                                        value 2;
+                                        description "Generate AIS frame for def-mac-status defect or higher";
+                                    }
                                 }
                                 default "all-def";
                                 description "Lowest priority defect allowed to generate fault alarm";
@@ -6426,9 +6442,18 @@ submodule nokia-conf-svc-vpls {
 
                 leaf force-vc-forwarding {
                     type enumeration {
-                        enum vlan                           { value 1; }
-                        enum qinq-c-tag-c-tag               { value 2; }
-                        enum qinq-s-tag-c-tag               { value 3; }
+                        enum vlan {
+                            value 1;
+                            description "Push VLAN ID and 802.1p bits of service-delimiting qtag";
+                        }
+                        enum qinq-c-tag-c-tag {
+                            value 2;
+                            description "Push two tags identical to inner service-delimiting tag";
+                        }
+                        enum qinq-s-tag-c-tag {
+                            value 3;
+                            description "Push two tags based on QinQ service-delimiting values";
+                        }
                     }
                     description "VLAN tag processing action";
                 }
@@ -7474,8 +7499,14 @@ submodule nokia-conf-svc-vpls {
 
                             leaf low-priority-defect {
                                 type enumeration {
-                                    enum all-def                        { value 1; }
-                                    enum mac-rem-err-xcon               { value 2; }
+                                    enum all-def {
+                                        value 1;
+                                        description "Generate AIS frame for any defect in CCM state machine";
+                                    }
+                                    enum mac-rem-err-xcon {
+                                        value 2;
+                                        description "Generate AIS frame for def-mac-status defect or higher";
+                                    }
                                 }
                                 default "all-def";
                                 description "Lowest priority defect allowed to generate fault alarm";
@@ -11694,8 +11725,14 @@ submodule nokia-conf-svc-vpls {
 
                             leaf low-priority-defect {
                                 type enumeration {
-                                    enum all-def                        { value 1; }
-                                    enum mac-rem-err-xcon               { value 2; }
+                                    enum all-def {
+                                        value 1;
+                                        description "Generate AIS frame for any defect in CCM state machine";
+                                    }
+                                    enum mac-rem-err-xcon {
+                                        value 2;
+                                        description "Generate AIS frame for def-mac-status defect or higher";
+                                    }
                                 }
                                 default "all-def";
                                 description "Lowest priority defect allowed to generate fault alarm";

@@ -143,8 +143,14 @@ module nokia-types-qos {
 
     typedef item-scope {
         type enumeration {
-            enum exclusive                      { value 1; }
-            enum template                       { value 2; }
+            enum exclusive {
+                value 1;
+                description "Allow policy to be assigned to only one port";
+            }
+            enum template {
+                value 2;
+                description "Allow policy to be assigned to multiple ports";
+            }
         }
         description
             "Determines some aspects of an item's behavior regarding creation and use,

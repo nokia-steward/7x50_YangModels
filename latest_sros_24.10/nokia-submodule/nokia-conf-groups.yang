@@ -2057,7 +2057,7 @@ submodule nokia-conf-groups {
                                         }
                                         type types-sros:ip-unicast-address;
                                     }
-                                    description "Peer IP address of the node SID";
+                                    description "Peer IP address for the encryption group";
                                 }
 
                                 leaf admin-state {
@@ -14962,11 +14962,11 @@ submodule nokia-conf-groups {
                                         type enumeration {
                                             enum none {
                                                 value 0;
-                                                description "No DNS authentication";
+                                                description "No DNS authentication.";
                                             }
                                             enum active-ns-redirect {
                                                 value 1;
-                                                description "Actively challenge using custom NS redirect";
+                                                description "Actively challenge with redirect using custom NS redirect.";
                                             }
                                         }
                                         default "none";
@@ -14977,11 +14977,11 @@ submodule nokia-conf-groups {
                                         type enumeration {
                                             enum none {
                                                 value 0;
-                                                description "No TCP authentication";
+                                                description "No TCP authentication.";
                                             }
                                             enum active-challenge {
                                                 value 1;
-                                                description "Actively challenge the TCP client";
+                                                description "Actively challenge the TCP client.";
                                             }
                                         }
                                         default "none";
@@ -15836,8 +15836,14 @@ submodule nokia-conf-groups {
 
                     leaf raps-dst-mac-lsb {
                         type enumeration {
-                            enum default                        { value 1; }
-                            enum ring-id                        { value 2; }
+                            enum default {
+                                value 1;
+                                description "Message destination MAC LSB equals 0x01";
+                            }
+                            enum ring-id {
+                                value 2;
+                                description "Message destination MAC LSB equals ring ID";
+                            }
                         }
                         default "default";
                         description "Value used in the R-APS destination MAC last octet";
@@ -27986,8 +27992,14 @@ submodule nokia-conf-groups {
 
                                 leaf low-priority-defect {
                                     type enumeration {
-                                        enum all-def                        { value 1; }
-                                        enum mac-rem-err-xcon               { value 2; }
+                                        enum all-def {
+                                            value 1;
+                                            description "Generate AIS frame for any defect in CCM state machine";
+                                        }
+                                        enum mac-rem-err-xcon {
+                                            value 2;
+                                            description "Generate AIS frame for def-mac-status defect or higher";
+                                        }
                                     }
                                     default "all-def";
                                     description "Lowest priority defect allowed to generate fault alarm";
@@ -47527,7 +47539,7 @@ submodule nokia-conf-groups {
                                 leaf rt-rate {
                                     type types-mcast-mgmt:percent-without-zero;
                                     default "5";
-                                    description "Rate the RET packets are sent to client";
+                                    description "Retransmission rate";
                                 }
 
                                 container hd {
@@ -47560,7 +47572,7 @@ submodule nokia-conf-groups {
                                     leaf rt-rate {
                                         type types-mcast-mgmt:percent-without-zero;
                                         default "5";
-                                        description "Rate the RET packets are sent to client";
+                                        description "Retransmission rate";
                                     }
 
                                     leaf mc-handover {
@@ -47611,7 +47623,7 @@ submodule nokia-conf-groups {
                                     leaf rt-rate {
                                         type types-mcast-mgmt:percent-without-zero;
                                         default "5";
-                                        description "Rate the RET packets are sent to client";
+                                        description "Retransmission rate";
                                     }
 
                                     leaf mc-handover {
@@ -47665,7 +47677,7 @@ submodule nokia-conf-groups {
                                     leaf rt-rate {
                                         type types-mcast-mgmt:percent-without-zero;
                                         default "5";
-                                        description "Rate the RET packets are sent to client";
+                                        description "Retransmission rate";
                                     }
 
                                     leaf mc-handover {
@@ -48313,7 +48325,7 @@ submodule nokia-conf-groups {
                                                 type enumeration {
                                                     enum auto {
                                                         value -1;
-                                                        description "Automatically assigns a test-id";
+                                                        description "Automatically assign a test ID";
                                                     }
                                                 }
                                             }
@@ -48370,7 +48382,7 @@ submodule nokia-conf-groups {
                                                 type enumeration {
                                                     enum auto {
                                                         value -1;
-                                                        description "Automatically assigns a test-id";
+                                                        description "Automatically assign a test ID";
                                                     }
                                                 }
                                             }
@@ -48701,7 +48713,7 @@ submodule nokia-conf-groups {
                                                 type enumeration {
                                                     enum auto {
                                                         value -1;
-                                                        description "Automatically assigns a test-id";
+                                                        description "Automatically assign a test ID";
                                                     }
                                                 }
                                             }
@@ -49320,7 +49332,7 @@ submodule nokia-conf-groups {
                                                 type enumeration {
                                                     enum auto {
                                                         value -1;
-                                                        description "Automatically assigns a test-id";
+                                                        description "Automatically assign a test ID";
                                                     }
                                                 }
                                             }
@@ -55434,8 +55446,14 @@ submodule nokia-conf-groups {
 
                                     leaf low-priority-defect {
                                         type enumeration {
-                                            enum all-def                        { value 1; }
-                                            enum mac-rem-err-xcon               { value 2; }
+                                            enum all-def {
+                                                value 1;
+                                                description "Generate AIS frame for any defect in CCM state machine";
+                                            }
+                                            enum mac-rem-err-xcon {
+                                                value 2;
+                                                description "Generate AIS frame for def-mac-status defect or higher";
+                                            }
                                         }
                                         default "all-def";
                                         description "Lowest priority defect allowed to generate fault alarm";
@@ -55638,8 +55656,14 @@ submodule nokia-conf-groups {
 
                             leaf code-type {
                                 type enumeration {
-                                    enum sonet                          { value 2; }
-                                    enum sdh                            { value 3; }
+                                    enum sonet {
+                                        value 2;
+                                        description "G.781 Option I compliant network";
+                                    }
+                                    enum sdh {
+                                        value 3;
+                                        description "G.781 Option II compliant network";
+                                    }
                                 }
                                 default "sdh";
                                 description "Encoding type of SSMs";
@@ -56869,8 +56893,14 @@ submodule nokia-conf-groups {
 
                             leaf mode {
                                 type enumeration {
-                                    enum passive                        { value 1; }
-                                    enum active                         { value 2; }
+                                    enum passive {
+                                        value 1;
+                                        description "Rely on peer to begin negotiation and monitoring";
+                                    }
+                                    enum active {
+                                        value 2;
+                                        description "Provide capability to begin negotiation and monitoring";
+                                    }
                                 }
                                 default "active";
                                 description "Mode of OAM operation for the Ethernet port";
@@ -63189,7 +63219,7 @@ submodule nokia-conf-groups {
 
                             leaf stat-mode {
                                 type types-qos:sap-ingress-policer-stat-mode;
-                                description "Mode of statistics collected by the policer";
+                                description "Statistics collection mode for the SAP ingress policer";
                             }
 
                             leaf mbs {
@@ -69575,7 +69605,7 @@ submodule nokia-conf-groups {
                             leaf stat-mode {
                                 type types-qos:egress-policer-stat-mode;
                                 default "minimal";
-                                description "Mode of statistics collected by the policer";
+                                description "Statistics collection mode for the SAP egress policer";
                             }
 
                             choice rate-or-percent-rate {
@@ -72999,14 +73029,23 @@ submodule nokia-conf-groups {
                             enum rollback-single                { value 2; }
                             enum rollback-all                   { value 3; }
                         }
-                        description "Parameters for redundancy rollback synchronization";
+                        description "Automatic synchronization of rollback checkpoint files";
                     }
 
                     leaf synchronize {
                         type enumeration {
-                            enum off                            { value 1; }
-                            enum config                         { value 2; }
-                            enum boot-env                       { value 3; }
+                            enum off {
+                                value 1;
+                                description "Disable synchronization";
+                            }
+                            enum config {
+                                value 2;
+                                description "Synchronize the configuration files";
+                            }
+                            enum boot-env {
+                                value 3;
+                                description "Synchronize all files required for the boot process";
+                            }
                         }
                         description "Behavior for automatic redundancy synchronization";
                     }
@@ -73028,7 +73067,7 @@ submodule nokia-conf-groups {
                             }
                             units "seconds";
                             default "5";
-                            description "Time before reverting the management CPM Ethernet port";
+                            description "Time before reverting the management Ethernet port";
                         }
 
                     } // container mgmt-ethernet
@@ -74286,7 +74325,7 @@ submodule nokia-conf-groups {
                                 }
                                 units "seconds";
                                 default "10";
-                                description "Time before BGP EVPN multi-homing DF election algorithm";
+                                description "Time before BGP EVPN multihoming DF election algorithm";
                             }
 
                             leaf activation-timer {
@@ -74295,7 +74334,7 @@ submodule nokia-conf-groups {
                                 }
                                 units "seconds";
                                 default "3";
-                                description "Time before Ethernet segment activated on DF-elected PE";
+                                description "Global ES activation timer";
                             }
 
                         } // container ethernet-segment
@@ -74399,8 +74438,14 @@ submodule nokia-conf-groups {
 
                     leaf fib-priority {
                         type enumeration {
-                            enum standard                       { value 1; }
-                            enum high                           { value 2; }
+                            enum standard {
+                                value 1;
+                                description "Standard FIB priority for routing instances";
+                            }
+                            enum high {
+                                value 2;
+                                description "High FIB priority for routing instances";
+                            }
                         }
                         default "standard";
                         description "FIB priority for VPRN BGP routes";
@@ -77091,9 +77136,18 @@ submodule nokia-conf-groups {
                                                     }
                                                 }
                                                 type enumeration {
-                                                    enum static                         { value 1; }
-                                                    enum dynamic                        { value 2; }
-                                                    enum evpn                           { value 3; }
+                                                    enum static {
+                                                        value 1;
+                                                        description "Host routes created from EVPN ARP or ND entries";
+                                                    }
+                                                    enum dynamic {
+                                                        value 2;
+                                                        description "Host routes created from dynamic ARP or ND entries";
+                                                    }
+                                                    enum evpn {
+                                                        value 3;
+                                                        description "Host routes created from EVPN entries";
+                                                    }
                                                 }
                                             }
                                             description "Type of ARP or ND entries that generate host routes";
@@ -77688,9 +77742,18 @@ submodule nokia-conf-groups {
                                                     }
                                                 }
                                                 type enumeration {
-                                                    enum static                         { value 1; }
-                                                    enum dynamic                        { value 2; }
-                                                    enum evpn                           { value 3; }
+                                                    enum static {
+                                                        value 1;
+                                                        description "Host routes created from EVPN ARP or ND entries";
+                                                    }
+                                                    enum dynamic {
+                                                        value 2;
+                                                        description "Host routes created from dynamic ARP or ND entries";
+                                                    }
+                                                    enum evpn {
+                                                        value 3;
+                                                        description "Host routes created from EVPN entries";
+                                                    }
                                                 }
                                             }
                                             description "Type of ARP or ND entries that generate host routes";
@@ -93631,7 +93694,7 @@ submodule nokia-conf-groups {
                         leaf mbb-prefer-current-hops {
                             type boolean;
                             default "false";
-                            description "Select preference to use the current hops for (MBB";
+                            description "Select preference to use the current hops for MBB";
                         }
 
                         leaf p2mp-resignal-timer {
@@ -101960,10 +102023,22 @@ submodule nokia-conf-groups {
 
                                 leaf role {
                                     type enumeration {
-                                        enum none                           { value 0; }
-                                        enum root                           { value 1; }
-                                        enum leaf                           { value 2; }
-                                        enum transit                        { value 3; }
+                                        enum none {
+                                            value 0;
+                                            description "Do not use a role for this segment";
+                                        }
+                                        enum root {
+                                            value 1;
+                                            description "Use the neighbor root role for this segment";
+                                        }
+                                        enum leaf {
+                                            value 2;
+                                            description "Use the leaf area role for this segment";
+                                        }
+                                        enum transit {
+                                            value 3;
+                                            description "Use the transit role for this segment";
+                                        }
                                     }
                                     default "none";
                                     description "Role of the SRv6 replication segment entry";
@@ -101986,7 +102061,10 @@ submodule nokia-conf-groups {
 
                                         leaf function {
                                             type enumeration {
-                                                enum end-replicate                  { value 1; }
+                                                enum end-replicate {
+                                                    value 1;
+                                                    description "Use the incoming SID to find the replication state";
+                                                }
                                             }
                                             description "Function of the incoming replication SID";
                                         }
@@ -105580,8 +105658,14 @@ submodule nokia-conf-groups {
 
                                 leaf type {
                                     type enumeration {
-                                        enum sr-mpls                        { value 1; }
-                                        enum srv6                           { value 2; }
+                                        enum sr-mpls {
+                                            value 1;
+                                            description "SR-MPLS SR type";
+                                        }
+                                        enum srv6 {
+                                            value 2;
+                                            description "SRv6 SR type";
+                                        }
                                     }
                                     default "sr-mpls";
                                     description "Static policy type";
@@ -107324,8 +107408,14 @@ submodule nokia-conf-groups {
 
                             leaf type {
                                 type enumeration {
-                                    enum stamp                          { value 1; }
-                                    enum twamp-light                    { value 2; }
+                                    enum stamp {
+                                        value 1;
+                                        description "Reflector finds and processes supported STAMP TLVs";
+                                    }
+                                    enum twamp-light {
+                                        value 2;
+                                        description "Reflector does not check received PDU";
+                                    }
                                 }
                                 default "twamp-light";
                                 description "Processing behavior type for the reflector";
@@ -110452,9 +110542,18 @@ submodule nokia-conf-groups {
 
                         leaf force-vc-forwarding {
                             type enumeration {
-                                enum vlan                           { value 1; }
-                                enum qinq-c-tag-c-tag               { value 2; }
-                                enum qinq-s-tag-c-tag               { value 3; }
+                                enum vlan {
+                                    value 1;
+                                    description "Push VLAN ID and 802.1p bits of service-delimiting qtag";
+                                }
+                                enum qinq-c-tag-c-tag {
+                                    value 2;
+                                    description "Push two tags identical to inner service-delimiting tag";
+                                }
+                                enum qinq-s-tag-c-tag {
+                                    value 3;
+                                    description "Push two tags based on QinQ service-delimiting values";
+                                }
                             }
                             description "VLAN tag processing action";
                         }
@@ -111150,7 +111249,7 @@ submodule nokia-conf-groups {
 
                                 leaf route-distinguisher {
                                     type types-services:vpn-route-distinguisher;
-                                    description "Route distinguisher for ES routes";
+                                    description "RD for ES routes";
                                 }
 
                                 leaf hash-label-block {
@@ -111186,13 +111285,13 @@ submodule nokia-conf-groups {
                                             }
                                             type types-sros:named-item;
                                         }
-                                        description "Specify name for Ethernet segment";
+                                        description "ES name";
                                     }
 
                                     leaf admin-state {
                                         type types-sros:admin-state;
                                         default "disable";
-                                        description "Administrative state of the Ethernet segment instance";
+                                        description "Administrative state of the ES instance";
                                     }
 
                                     leaf type {
@@ -111202,12 +111301,12 @@ submodule nokia-conf-groups {
                                         }
                                         sros-ext:immutable;
                                         default "none";
-                                        description "Ethernet Segment type";
+                                        description "ES type";
                                     }
 
                                     leaf esi {
                                         type types-services:ethernet-segment-id-mac-based;
-                                        description "Ethernet segment identifier";
+                                        description "ESI to signal in BGP-EVPN routes";
                                     }
 
                                     leaf orig-ip {
@@ -111243,7 +111342,7 @@ submodule nokia-conf-groups {
                                             enum type-1                         { value 1; }
                                         }
                                         default "none";
-                                        description "EVPN Ethernet segment auto-ESI type";
+                                        description "EVPN ES auto-ESI type";
                                     }
 
                                     leaf ac-df-capability {
@@ -111263,7 +111362,7 @@ submodule nokia-conf-groups {
                                                 range "0..100";
                                             }
                                             units "seconds";
-                                            description "Activation timer per Ethernet segment";
+                                            description "Activation timer per ES";
                                         }
 
                                         leaf service-carving-mode {
@@ -111273,7 +111372,7 @@ submodule nokia-conf-groups {
                                                 enum off                            { value 3; }
                                             }
                                             default "auto";
-                                            description "Mode of service carving enabled per EVPN associated with this Ethernet segment entry";
+                                            description "Service-carving mode for the ES";
                                         }
 
                                         container manual {
@@ -111342,7 +111441,7 @@ submodule nokia-conf-groups {
                                                     }
                                                     sros-ext:immutable;
                                                     default "revertive";
-                                                    description "Method used to elect the DF";
+                                                    description "DF election mode";
                                                 }
 
                                                 leaf value {
@@ -111350,7 +111449,7 @@ submodule nokia-conf-groups {
                                                         range "0..65535";
                                                     }
                                                     default "32767";
-                                                    description "Preference that is used to elect the designated forwarder";
+                                                    description "Preference used to elect the DF";
                                                 }
 
                                             } // container preference
@@ -111380,7 +111479,7 @@ submodule nokia-conf-groups {
                                                             }
                                                             type types-sros:port;
                                                         }
-                                                        description "Port multi-homed with this Ethernet segment entry";
+                                                        description "Port multihomed with the ES entry";
                                                     }
 
                                                     container virtual-ranges {
@@ -111502,7 +111601,7 @@ submodule nokia-conf-groups {
                                                             }
                                                             type types-sros:lag-interface;
                                                         }
-                                                        description "LAG multihomed with the Ethernet segment entry";
+                                                        description "LAG multihomed with the ES entry";
                                                     }
 
                                                     container virtual-ranges {
@@ -111921,12 +112020,12 @@ submodule nokia-conf-groups {
                                             enum evi-route-target-set           { value 2; }
                                         }
                                         default "evi-route-target";
-                                        description "Method for the AD per-ES routes advertisement";
+                                        description "Method for the AD per-ES route advertisement";
                                     }
 
                                     leaf route-distinguisher-ip-address {
                                         type types-sros:ipv4-address;
-                                        description "IP address for route distinguisher for EVPN AD-ES routes";
+                                        description "RD IP address for EVPN AD per-ES routes";
                                     }
 
                                     leaf extended-evi-range {
@@ -114293,9 +114392,18 @@ submodule nokia-conf-groups {
 
                             leaf force-vc-forwarding {
                                 type enumeration {
-                                    enum vlan                           { value 1; }
-                                    enum qinq-c-tag-c-tag               { value 2; }
-                                    enum qinq-s-tag-c-tag               { value 3; }
+                                    enum vlan {
+                                        value 1;
+                                        description "Push VLAN ID and 802.1p bits of service-delimiting qtag";
+                                    }
+                                    enum qinq-c-tag-c-tag {
+                                        value 2;
+                                        description "Push two tags identical to inner service-delimiting tag";
+                                    }
+                                    enum qinq-s-tag-c-tag {
+                                        value 3;
+                                        description "Push two tags based on QinQ service-delimiting values";
+                                    }
                                 }
                                 description "VLAN tag processing action";
                             }
@@ -114736,8 +114844,14 @@ submodule nokia-conf-groups {
 
                                         leaf low-priority-defect {
                                             type enumeration {
-                                                enum all-def                        { value 1; }
-                                                enum mac-rem-err-xcon               { value 2; }
+                                                enum all-def {
+                                                    value 1;
+                                                    description "Generate AIS frame for any defect in CCM state machine";
+                                                }
+                                                enum mac-rem-err-xcon {
+                                                    value 2;
+                                                    description "Generate AIS frame for def-mac-status defect or higher";
+                                                }
                                             }
                                             default "all-def";
                                             description "Lowest priority defect allowed to generate fault alarm";
@@ -117029,8 +117143,14 @@ submodule nokia-conf-groups {
 
                                         leaf low-priority-defect {
                                             type enumeration {
-                                                enum all-def                        { value 1; }
-                                                enum mac-rem-err-xcon               { value 2; }
+                                                enum all-def {
+                                                    value 1;
+                                                    description "Generate AIS frame for any defect in CCM state machine";
+                                                }
+                                                enum mac-rem-err-xcon {
+                                                    value 2;
+                                                    description "Generate AIS frame for def-mac-status defect or higher";
+                                                }
                                             }
                                             default "all-def";
                                             description "Lowest priority defect allowed to generate fault alarm";
@@ -122865,9 +122985,18 @@ submodule nokia-conf-groups {
                                                         }
                                                     }
                                                     type enumeration {
-                                                        enum static                         { value 1; }
-                                                        enum dynamic                        { value 2; }
-                                                        enum evpn                           { value 3; }
+                                                        enum static {
+                                                            value 1;
+                                                            description "Host routes created from EVPN ARP or ND entries";
+                                                        }
+                                                        enum dynamic {
+                                                            value 2;
+                                                            description "Host routes created from dynamic ARP or ND entries";
+                                                        }
+                                                        enum evpn {
+                                                            value 3;
+                                                            description "Host routes created from EVPN entries";
+                                                        }
                                                     }
                                                 }
                                                 description "Type of ARP or ND entries that generate host routes";
@@ -123771,13 +123900,13 @@ submodule nokia-conf-groups {
                                                 leaf na {
                                                     type boolean;
                                                     default "false";
-                                                    description "Create route based on IA_NA prefix option in relay-reply message";
+                                                    description "Create route based on the IA_NA option";
                                                 }
 
                                                 leaf ta {
                                                     type boolean;
                                                     default "false";
-                                                    description "Create route based on IA_TA prefix option in relay-reply message";
+                                                    description "Create route based on IA_TA option";
                                                 }
 
                                                 container pd {
@@ -123787,7 +123916,7 @@ submodule nokia-conf-groups {
                                                     leaf exclude {
                                                         type boolean;
                                                         default "false";
-                                                        description "Create back hole route based on prefix exclude option in relay-reply message";
+                                                        description "Create blackhole route based on prefix exclude option";
                                                     }
 
                                                 } // container pd
@@ -123995,9 +124124,18 @@ submodule nokia-conf-groups {
                                                         }
                                                     }
                                                     type enumeration {
-                                                        enum static                         { value 1; }
-                                                        enum dynamic                        { value 2; }
-                                                        enum evpn                           { value 3; }
+                                                        enum static {
+                                                            value 1;
+                                                            description "Host routes created from EVPN ARP or ND entries";
+                                                        }
+                                                        enum dynamic {
+                                                            value 2;
+                                                            description "Host routes created from dynamic ARP or ND entries";
+                                                        }
+                                                        enum evpn {
+                                                            value 3;
+                                                            description "Host routes created from EVPN entries";
+                                                        }
                                                     }
                                                 }
                                                 description "Type of ARP or ND entries that generate host routes";
@@ -129580,7 +129718,7 @@ submodule nokia-conf-groups {
                                                     pattern "((([0-9]|[1-9][0-9]{1,2}|[1-3][0-9]{3}|40[0-8][0-9]|409[0-5]))(\\.\\.(([0-9]|[1-9][0-9]{1,2}|[1-3][0-9]{3}|40[0-8][0-9]|409[0-5])))?)|(unmatched)";
                                                 }
                                             }
-                                            description "IEEE 802.1q VLAN tag range";
+                                            description "VLAN tag range";
                                         }
 
                                         leaf dynamic-service {
@@ -133188,7 +133326,7 @@ submodule nokia-conf-groups {
                                 leaf dnat-ip-address {
                                     type types-sros:ipv4-unicast-address;
                                     sros-ext:isa-auto-clear-on-modify;
-                                    description "Default destination IP address for matching entries with dNAT action";
+                                    description "Default DNAT destination IP address";
                                 }
 
                                 container action {
@@ -133217,7 +133355,7 @@ submodule nokia-conf-groups {
 
                                                 leaf ip-address {
                                                     type types-sros:ipv4-unicast-address;
-                                                    description "Substitute destination IP address of matching packets";
+                                                    description "Replacement destination IP address";
                                                 }
 
                                             } // container destination-nat
@@ -133287,7 +133425,7 @@ submodule nokia-conf-groups {
 
                                                 leaf ip-address {
                                                     type types-sros:ipv4-unicast-address;
-                                                    description "Replacement destination IP address for packets";
+                                                    description "Replacement destination IP address";
                                                 }
 
                                             } // container destination-nat
@@ -138566,9 +138704,18 @@ submodule nokia-conf-groups {
 
                             leaf force-vc-forwarding {
                                 type enumeration {
-                                    enum vlan                           { value 1; }
-                                    enum qinq-c-tag-c-tag               { value 2; }
-                                    enum qinq-s-tag-c-tag               { value 3; }
+                                    enum vlan {
+                                        value 1;
+                                        description "Push VLAN ID and 802.1p bits of service-delimiting qtag";
+                                    }
+                                    enum qinq-c-tag-c-tag {
+                                        value 2;
+                                        description "Push two tags identical to inner service-delimiting tag";
+                                    }
+                                    enum qinq-s-tag-c-tag {
+                                        value 3;
+                                        description "Push two tags based on QinQ service-delimiting values";
+                                    }
                                 }
                                 description "VLAN tag processing action";
                             }
@@ -139833,8 +139980,14 @@ submodule nokia-conf-groups {
 
                                         leaf low-priority-defect {
                                             type enumeration {
-                                                enum all-def                        { value 1; }
-                                                enum mac-rem-err-xcon               { value 2; }
+                                                enum all-def {
+                                                    value 1;
+                                                    description "Generate AIS frame for any defect in CCM state machine";
+                                                }
+                                                enum mac-rem-err-xcon {
+                                                    value 2;
+                                                    description "Generate AIS frame for def-mac-status defect or higher";
+                                                }
                                             }
                                             default "all-def";
                                             description "Lowest priority defect allowed to generate fault alarm";
@@ -140128,9 +140281,18 @@ submodule nokia-conf-groups {
 
                             leaf force-vc-forwarding {
                                 type enumeration {
-                                    enum vlan                           { value 1; }
-                                    enum qinq-c-tag-c-tag               { value 2; }
-                                    enum qinq-s-tag-c-tag               { value 3; }
+                                    enum vlan {
+                                        value 1;
+                                        description "Push VLAN ID and 802.1p bits of service-delimiting qtag";
+                                    }
+                                    enum qinq-c-tag-c-tag {
+                                        value 2;
+                                        description "Push two tags identical to inner service-delimiting tag";
+                                    }
+                                    enum qinq-s-tag-c-tag {
+                                        value 3;
+                                        description "Push two tags based on QinQ service-delimiting values";
+                                    }
                                 }
                                 description "VLAN tag processing action";
                             }
@@ -141055,8 +141217,14 @@ submodule nokia-conf-groups {
 
                                         leaf low-priority-defect {
                                             type enumeration {
-                                                enum all-def                        { value 1; }
-                                                enum mac-rem-err-xcon               { value 2; }
+                                                enum all-def {
+                                                    value 1;
+                                                    description "Generate AIS frame for any defect in CCM state machine";
+                                                }
+                                                enum mac-rem-err-xcon {
+                                                    value 2;
+                                                    description "Generate AIS frame for def-mac-status defect or higher";
+                                                }
                                             }
                                             default "all-def";
                                             description "Lowest priority defect allowed to generate fault alarm";
@@ -144696,8 +144864,14 @@ submodule nokia-conf-groups {
 
                                         leaf low-priority-defect {
                                             type enumeration {
-                                                enum all-def                        { value 1; }
-                                                enum mac-rem-err-xcon               { value 2; }
+                                                enum all-def {
+                                                    value 1;
+                                                    description "Generate AIS frame for any defect in CCM state machine";
+                                                }
+                                                enum mac-rem-err-xcon {
+                                                    value 2;
+                                                    description "Generate AIS frame for def-mac-status defect or higher";
+                                                }
                                             }
                                             default "all-def";
                                             description "Lowest priority defect allowed to generate fault alarm";
@@ -145897,8 +146071,14 @@ submodule nokia-conf-groups {
 
                         leaf fib-priority {
                             type enumeration {
-                                enum standard                       { value 1; }
-                                enum high                           { value 2; }
+                                enum standard {
+                                    value 1;
+                                    description "Standard FIB priority for routing instances";
+                                }
+                                enum high {
+                                    value 2;
+                                    description "High FIB priority for routing instances";
+                                }
                             }
                             default "standard";
                             description "FIB priority for VPRN BGP routes";
@@ -154147,7 +154327,7 @@ submodule nokia-conf-groups {
                                         leaf port {
                                             type types-qos:tcp-udp-match-port;
                                             default "49";
-                                            description "TCP port ID on which to contact TACACS+ server";
+                                            description "TCP port to communicate with the TACACS+ server";
                                         }
 
                                         leaf secret {
@@ -154219,7 +154399,7 @@ submodule nokia-conf-groups {
                                             range "1..65535";
                                         }
                                         default "1812";
-                                        description "UDP port number on which to contact RADIUS server";
+                                        description "UDP port to communicate with the RADIUS server";
                                     }
 
                                     leaf use-default-template {
@@ -154274,12 +154454,12 @@ submodule nokia-conf-groups {
                                             type types-sros:encrypted-leaf {
                                                 length "1..115";
                                             }
-                                            description "Secret key to access the RADIUS server";
+                                            description "Secret key for RADIUS over UDP";
                                         }
 
                                         leaf tls-client-profile {
                                             type types-sros:named-item;
-                                            description "TLS client profile for the RADIUS server";
+                                            description "TLS profile for RADIUS over TLS";
                                         }
 
                                     } // list server
@@ -159832,9 +160012,18 @@ submodule nokia-conf-groups {
                                                         }
                                                     }
                                                     type enumeration {
-                                                        enum static                         { value 1; }
-                                                        enum dynamic                        { value 2; }
-                                                        enum evpn                           { value 3; }
+                                                        enum static {
+                                                            value 1;
+                                                            description "Host routes created from EVPN ARP or ND entries";
+                                                        }
+                                                        enum dynamic {
+                                                            value 2;
+                                                            description "Host routes created from dynamic ARP or ND entries";
+                                                        }
+                                                        enum evpn {
+                                                            value 3;
+                                                            description "Host routes created from EVPN entries";
+                                                        }
                                                     }
                                                 }
                                                 description "Type of ARP or ND entries that generate host routes";
@@ -164501,13 +164690,13 @@ submodule nokia-conf-groups {
                                                 leaf na {
                                                     type boolean;
                                                     default "false";
-                                                    description "Create route based on IA_NA prefix option in relay-reply message";
+                                                    description "Create route based on the IA_NA option";
                                                 }
 
                                                 leaf ta {
                                                     type boolean;
                                                     default "false";
-                                                    description "Create route based on IA_TA prefix option in relay-reply message";
+                                                    description "Create route based on IA_TA option";
                                                 }
 
                                                 container pd {
@@ -164517,7 +164706,7 @@ submodule nokia-conf-groups {
                                                     leaf exclude {
                                                         type boolean;
                                                         default "false";
-                                                        description "Create back hole route based on prefix exclude option in relay-reply message";
+                                                        description "Create blackhole route based on prefix exclude option";
                                                     }
 
                                                 } // container pd
@@ -164725,9 +164914,18 @@ submodule nokia-conf-groups {
                                                         }
                                                     }
                                                     type enumeration {
-                                                        enum static                         { value 1; }
-                                                        enum dynamic                        { value 2; }
-                                                        enum evpn                           { value 3; }
+                                                        enum static {
+                                                            value 1;
+                                                            description "Host routes created from EVPN ARP or ND entries";
+                                                        }
+                                                        enum dynamic {
+                                                            value 2;
+                                                            description "Host routes created from dynamic ARP or ND entries";
+                                                        }
+                                                        enum evpn {
+                                                            value 3;
+                                                            description "Host routes created from EVPN entries";
+                                                        }
                                                     }
                                                 }
                                                 description "Type of ARP or ND entries that generate host routes";
@@ -166407,15 +166605,42 @@ submodule nokia-conf-groups {
                                             }
                                         }
                                         type enumeration {
-                                            enum telnet                         { value 1; }
-                                            enum ssh                            { value 3; }
-                                            enum snmptrap                       { value 6; }
-                                            enum ping                           { value 8; }
-                                            enum traceroute                     { value 9; }
-                                            enum ntp                            { value 12; }
-                                            enum cflowd                         { value 13; }
-                                            enum ptp                            { value 23; }
-                                            enum icmp-error                     { value 29; }
+                                            enum telnet {
+                                                value 1;
+                                                description "Telnet packets";
+                                            }
+                                            enum ssh {
+                                                value 3;
+                                                description "SSH packets";
+                                            }
+                                            enum snmptrap {
+                                                value 6;
+                                                description "SNMP trap packets";
+                                            }
+                                            enum ping {
+                                                value 8;
+                                                description "ICMP Echo Reply messages";
+                                            }
+                                            enum traceroute {
+                                                value 9;
+                                                description "Traceroute reply messages";
+                                            }
+                                            enum ntp {
+                                                value 12;
+                                                description "NTP packets";
+                                            }
+                                            enum cflowd {
+                                                value 13;
+                                                description "Cflowd packets";
+                                            }
+                                            enum ptp {
+                                                value 23;
+                                                description "PTP packets";
+                                            }
+                                            enum icmp-error {
+                                                value 29;
+                                                description "ICMP error messages";
+                                            }
                                         }
                                     }
                                     description "Application that sets the source IPv4 address";
@@ -166456,15 +166681,42 @@ submodule nokia-conf-groups {
                                             }
                                         }
                                         type enumeration {
-                                            enum telnet                         { value 14; }
-                                            enum snmptrap                       { value 18; }
-                                            enum ping                           { value 20; }
-                                            enum traceroute                     { value 21; }
-                                            enum cflowd                         { value 25; }
-                                            enum ntp                            { value 26; }
-                                            enum icmp6-error                    { value 30; }
-                                            enum ssh                            { value 33; }
-                                            enum ptp                            { value 34; }
+                                            enum telnet {
+                                                value 14;
+                                                description "Telnet packets";
+                                            }
+                                            enum snmptrap {
+                                                value 18;
+                                                description "SNMP trap packets";
+                                            }
+                                            enum ping {
+                                                value 20;
+                                                description "ICMPv6 Echo Reply messages";
+                                            }
+                                            enum traceroute {
+                                                value 21;
+                                                description "Traceroute reply messages";
+                                            }
+                                            enum cflowd {
+                                                value 25;
+                                                description "Cflowd packets";
+                                            }
+                                            enum ntp {
+                                                value 26;
+                                                description "NTP packets";
+                                            }
+                                            enum icmp6-error {
+                                                value 30;
+                                                description "ICMPv6 error messages";
+                                            }
+                                            enum ssh {
+                                                value 33;
+                                                description "SSH packets";
+                                            }
+                                            enum ptp {
+                                                value 34;
+                                                description "PTP packets";
+                                            }
                                         }
                                     }
                                     description "Application that sets the source IPv6 address";
@@ -180458,7 +180710,7 @@ submodule nokia-conf-groups {
                                                     pattern "((([0-9]|[1-9][0-9]{1,2}|[1-3][0-9]{3}|40[0-8][0-9]|409[0-5]))(\\.\\.(([0-9]|[1-9][0-9]{1,2}|[1-3][0-9]{3}|40[0-8][0-9]|409[0-5])))?)|(unmatched)";
                                                 }
                                             }
-                                            description "IEEE 802.1q VLAN tag range";
+                                            description "VLAN tag range";
                                         }
 
                                         leaf dynamic-service {
@@ -181322,8 +181574,14 @@ submodule nokia-conf-groups {
 
                                 leaf type {
                                     type enumeration {
-                                        enum stamp                          { value 1; }
-                                        enum twamp-light                    { value 2; }
+                                        enum stamp {
+                                            value 1;
+                                            description "Reflector finds and processes supported STAMP TLVs";
+                                        }
+                                        enum twamp-light {
+                                            value 2;
+                                            description "Reflector does not check received PDU";
+                                        }
                                     }
                                     default "twamp-light";
                                     description "Processing behavior type for the reflector";
@@ -185043,8 +185301,14 @@ submodule nokia-conf-groups {
 
                         leaf def-instance-sharing {
                             type enumeration {
-                                enum per-sap                        { value 1; }
-                                enum per-session                    { value 2; }
+                                enum per-sap {
+                                    value 1;
+                                    description "IPoE and PPP sessions share an SPI";
+                                }
+                                enum per-session {
+                                    value 2;
+                                    description "IPoE and PPP sessions obtain a dedicated SPI per session";
+                                }
                             }
                             default "per-sap";
                             description "Default SPI sharing method for IPoE and PPPoE sessions";
@@ -194487,9 +194751,18 @@ submodule nokia-conf-groups {
                                                         range "1..254";
                                                     }
                                                     type enumeration {
-                                                        enum dns-server                     { value 23; }
-                                                        enum boot-file-url                  { value 59; }
-                                                        enum boot-file-param                { value 60; }
+                                                        enum dns-server {
+                                                            value 23;
+                                                            description "DNS server IPv6 address";
+                                                        }
+                                                        enum boot-file-url {
+                                                            value 59;
+                                                            description "DHCPv6 option BOOTFILE_URL value";
+                                                        }
+                                                        enum boot-file-param {
+                                                            value 60;
+                                                            description "DHCPv6 option BOOTFILE_PARAM value";
+                                                        }
                                                     }
                                                 }
                                             }
@@ -198945,11 +199218,11 @@ submodule nokia-conf-groups {
                                 type enumeration {
                                     enum latest {
                                         value 0;
-                                        description "Latest supported version";
+                                        description "Latest version 0.8.0";
                                     }
                                     enum v070 {
                                         value 1;
-                                        description "gNMI version 0.7.0";
+                                        description "Version 0.7.0";
                                     }
                                 }
                                 default "latest";
@@ -202151,10 +202424,22 @@ submodule nokia-conf-groups {
 
                             leaf profile {
                                 type enumeration {
-                                    enum g8265dot1-2010                 { value 1; }
-                                    enum ieee1588-2008                  { value 2; }
-                                    enum g8275dot1-2014                 { value 3; }
-                                    enum g8275dot2-2016                 { value 4; }
+                                    enum g8265dot1-2010 {
+                                        value 1;
+                                        description "ITU-T G.8265.1 specification";
+                                    }
+                                    enum ieee1588-2008 {
+                                        value 2;
+                                        description "2008 version of IEEE 1588 standard";
+                                    }
+                                    enum g8275dot1-2014 {
+                                        value 3;
+                                        description "2014 version of ITU-T G.8275.1 specification";
+                                    }
+                                    enum g8275dot2-2016 {
+                                        value 4;
+                                        description "2016 version of ITU-T G.8275.2 specification";
+                                    }
                                 }
                                 default "g8275dot1-2014";
                                 description "Standard based profile used within an alternate profile";
@@ -203579,24 +203864,78 @@ submodule nokia-conf-groups {
                                             }
                                         }
                                         type enumeration {
-                                            enum telnet                         { value 1; }
-                                            enum ftp                            { value 2; }
-                                            enum ssh                            { value 3; }
-                                            enum radius                         { value 4; }
-                                            enum tacplus                        { value 5; }
-                                            enum snmptrap                       { value 6; }
-                                            enum syslog                         { value 7; }
-                                            enum ping                           { value 8; }
-                                            enum traceroute                     { value 9; }
-                                            enum dns                            { value 10; }
-                                            enum sntp                           { value 11; }
-                                            enum ntp                            { value 12; }
-                                            enum cflowd                         { value 13; }
-                                            enum ptp                            { value 23; }
-                                            enum mcreporter                     { value 24; }
-                                            enum sflow                          { value 27; }
-                                            enum icmp-error                     { value 29; }
-                                            enum ldap                           { value 31; }
+                                            enum telnet {
+                                                value 1;
+                                                description "Telnet packets";
+                                            }
+                                            enum ftp {
+                                                value 2;
+                                                description "FTP packets";
+                                            }
+                                            enum ssh {
+                                                value 3;
+                                                description "SSH packets";
+                                            }
+                                            enum radius {
+                                                value 4;
+                                                description "RADIUS packets";
+                                            }
+                                            enum tacplus {
+                                                value 5;
+                                                description "TACACS+ packets";
+                                            }
+                                            enum snmptrap {
+                                                value 6;
+                                                description "SNMP trap packets";
+                                            }
+                                            enum syslog {
+                                                value 7;
+                                                description "Syslog packets";
+                                            }
+                                            enum ping {
+                                                value 8;
+                                                description "ICMP Echo Reply messages";
+                                            }
+                                            enum traceroute {
+                                                value 9;
+                                                description "Traceroute reply messages";
+                                            }
+                                            enum dns {
+                                                value 10;
+                                                description "DNS packets";
+                                            }
+                                            enum sntp {
+                                                value 11;
+                                                description "SNTP packets";
+                                            }
+                                            enum ntp {
+                                                value 12;
+                                                description "NTP packets";
+                                            }
+                                            enum cflowd {
+                                                value 13;
+                                                description "Cflowd packets";
+                                            }
+                                            enum ptp {
+                                                value 23;
+                                                description "PTP packets";
+                                            }
+                                            enum mcreporter {
+                                                value 24;
+                                                description "IGMP Host Report messages";
+                                            }
+                                            enum sflow {
+                                                value 27;
+                                                description "Sflow packets";
+                                            }
+                                            enum icmp-error {
+                                                value 29;
+                                                description "ICMP error messages";
+                                            }
+                                            enum ldap {
+                                                value 31;
+                                                description "LDAP packets";
+                                            }
                                         }
                                     }
                                     description "Application that sets the source IPv4 address";
@@ -203637,22 +203976,70 @@ submodule nokia-conf-groups {
                                             }
                                         }
                                         type enumeration {
-                                            enum telnet                         { value 14; }
-                                            enum ftp                            { value 15; }
-                                            enum radius                         { value 16; }
-                                            enum tacplus                        { value 17; }
-                                            enum snmptrap                       { value 18; }
-                                            enum syslog                         { value 19; }
-                                            enum ping                           { value 20; }
-                                            enum traceroute                     { value 21; }
-                                            enum dns                            { value 22; }
-                                            enum cflowd                         { value 25; }
-                                            enum ntp                            { value 26; }
-                                            enum sflow                          { value 28; }
-                                            enum icmp6-error                    { value 30; }
-                                            enum ldap                           { value 32; }
-                                            enum ssh                            { value 33; }
-                                            enum ptp                            { value 34; }
+                                            enum telnet {
+                                                value 14;
+                                                description "Telnet packets";
+                                            }
+                                            enum ftp {
+                                                value 15;
+                                                description "FTP packets";
+                                            }
+                                            enum radius {
+                                                value 16;
+                                                description "RADIUS packets";
+                                            }
+                                            enum tacplus {
+                                                value 17;
+                                                description "TACACS+ packets";
+                                            }
+                                            enum snmptrap {
+                                                value 18;
+                                                description "SNMP trap packets";
+                                            }
+                                            enum syslog {
+                                                value 19;
+                                                description "Syslog packets";
+                                            }
+                                            enum ping {
+                                                value 20;
+                                                description "ICMPv6 Echo Reply messages";
+                                            }
+                                            enum traceroute {
+                                                value 21;
+                                                description "Traceroute reply messages";
+                                            }
+                                            enum dns {
+                                                value 22;
+                                                description "DNS packets";
+                                            }
+                                            enum cflowd {
+                                                value 25;
+                                                description "Cflowd packets";
+                                            }
+                                            enum ntp {
+                                                value 26;
+                                                description "NTP packets";
+                                            }
+                                            enum sflow {
+                                                value 28;
+                                                description "Sflow packets";
+                                            }
+                                            enum icmp6-error {
+                                                value 30;
+                                                description "ICMPv6 error messages";
+                                            }
+                                            enum ldap {
+                                                value 32;
+                                                description "LDAP packets";
+                                            }
+                                            enum ssh {
+                                                value 33;
+                                                description "SSH packets";
+                                            }
+                                            enum ptp {
+                                                value 34;
+                                                description "PTP packets";
+                                            }
                                         }
                                     }
                                     description "Application that sets the source IPv6 address";
@@ -203900,7 +204287,7 @@ submodule nokia-conf-groups {
                                             range "1..65535";
                                         }
                                         default "1812";
-                                        description "UDP port number on which to contact RADIUS server";
+                                        description "UDP port to communicate with the RADIUS server";
                                     }
 
                                     leaf use-default-template {
@@ -203961,12 +204348,12 @@ submodule nokia-conf-groups {
                                             type types-sros:encrypted-leaf {
                                                 length "1..115";
                                             }
-                                            description "Secret key to access the RADIUS server";
+                                            description "Secret key for RADIUS over UDP";
                                         }
 
                                         leaf tls-client-profile {
                                             type types-sros:named-item;
-                                            description "TLS client profile for the RADIUS server";
+                                            description "TLS profile for RADIUS over TLS";
                                         }
 
                                     } // list server
@@ -204290,7 +204677,7 @@ submodule nokia-conf-groups {
                                         leaf port {
                                             type types-qos:tcp-udp-match-port;
                                             default "49";
-                                            description "TCP port ID on which to contact TACACS+ server";
+                                            description "TCP port to communicate with the TACACS+ server";
                                         }
 
                                         leaf secret {
@@ -204384,10 +204771,22 @@ submodule nokia-conf-groups {
 
                                     leaf default-action {
                                         type enumeration {
-                                            enum deny-all                       { value 1; }
-                                            enum permit-all                     { value 2; }
-                                            enum none                           { value 3; }
-                                            enum read-only-all                  { value 4; }
+                                            enum deny-all {
+                                                value 1;
+                                                description "Deny access to all commands";
+                                            }
+                                            enum permit-all {
+                                                value 2;
+                                                description "Allow access to all commands";
+                                            }
+                                            enum none {
+                                                value 3;
+                                                description "No action; evaluate the next profile";
+                                            }
+                                            enum read-only-all {
+                                                value 4;
+                                                description "Allow read-only access to all commands";
+                                            }
                                         }
                                         default "none";
                                         description "Action for non-matching entry";
@@ -204424,10 +204823,22 @@ submodule nokia-conf-groups {
 
                                         leaf action {
                                             type enumeration {
-                                                enum deny                           { value 1; }
-                                                enum permit                         { value 2; }
-                                                enum none                           { value 3; }
-                                                enum read-only                      { value 4; }
+                                                enum deny {
+                                                    value 1;
+                                                    description "Keyword";
+                                                }
+                                                enum permit {
+                                                    value 2;
+                                                    description "Keyword";
+                                                }
+                                                enum none {
+                                                    value 3;
+                                                    description "No action; evaluate the next entry";
+                                                }
+                                                enum read-only {
+                                                    value 4;
+                                                    description "Keyword";
+                                                }
                                             }
                                             default "none";
                                             description "Action when a command matches the entry";
@@ -204758,7 +205169,7 @@ submodule nokia-conf-groups {
                                     leaf console {
                                         type boolean;
                                         default "true";
-                                        description "Allow Bluetooth, console port CLI, SCP/SFTP, SSH, and Telnet CLI access";
+                                        description "Allow Bluetooth, console port CLI, SCP/SFTP, SSH CLI, and Telnet CLI access";
                                     }
 
                                     leaf grpc {
@@ -210907,9 +211318,18 @@ submodule nokia-conf-groups {
 
                             leaf delay {
                                 type enumeration {
-                                    enum min                            { value 1; }
-                                    enum max                            { value 2; }
-                                    enum avg                            { value 3; }
+                                    enum min {
+                                        value 1;
+                                        description "Use the minimum of a series of measurements";
+                                    }
+                                    enum max {
+                                        value 2;
+                                        description "Use the maximum of a series of measurements";
+                                    }
+                                    enum avg {
+                                        value 3;
+                                        description "Compute the average of a series of measurements";
+                                    }
                                 }
                                 default "min";
                                 description "Delay measurement statistic type";

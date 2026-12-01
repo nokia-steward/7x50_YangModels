@@ -585,7 +585,7 @@ module nokia-oper-global {
                                 type enumeration {
                                     enum multicast {
                                         value 0;
-                                        description "Class one destination multicast address based on the level of the local MEP";
+                                        description "Class one destination multicast address from level of local ME";
                                     }
                                 }
                                 type types-eth-cfm:mep-id-type;

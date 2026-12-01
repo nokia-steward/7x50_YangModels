@@ -231,9 +231,18 @@ submodule nokia-conf-test-oam {
 
                     leaf delay {
                         type enumeration {
-                            enum min                            { value 1; }
-                            enum max                            { value 2; }
-                            enum avg                            { value 3; }
+                            enum min {
+                                value 1;
+                                description "Use the minimum of a series of measurements";
+                            }
+                            enum max {
+                                value 2;
+                                description "Use the maximum of a series of measurements";
+                            }
+                            enum avg {
+                                value 3;
+                                description "Compute the average of a series of measurements";
+                            }
                         }
                         default "min";
                         description "Delay measurement statistic type";

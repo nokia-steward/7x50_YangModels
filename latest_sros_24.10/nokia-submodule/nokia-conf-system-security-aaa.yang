@@ -156,7 +156,7 @@ submodule nokia-conf-system-security-aaa {
                             range "1..65535";
                         }
                         default "1812";
-                        description "UDP port number on which to contact RADIUS server";
+                        description "UDP port to communicate with the RADIUS server";
                     }
 
                     leaf use-default-template {
@@ -229,14 +229,14 @@ submodule nokia-conf-system-security-aaa {
                             type types-sros:encrypted-leaf {
                                 length "1..115";
                             }
-                            description "Secret key to access the RADIUS server";
+                            description "Secret key for RADIUS over UDP";
                         }
 
                         leaf tls-client-profile {
                             type leafref {
                                 path "../../../../../tls/client-tls-profile/client-profile-name";
                             }
-                            description "TLS client profile for the RADIUS server";
+                            description "TLS profile for RADIUS over TLS";
                         }
 
                         leaf-list apply-groups {
@@ -656,7 +656,7 @@ submodule nokia-conf-system-security-aaa {
                         leaf port {
                             type types-qos:tcp-udp-match-port;
                             default "49";
-                            description "TCP port ID on which to contact TACACS+ server";
+                            description "TCP port to communicate with the TACACS+ server";
                         }
 
                         leaf secret {
@@ -800,10 +800,22 @@ submodule nokia-conf-system-security-aaa {
 
                     leaf default-action {
                         type enumeration {
-                            enum deny-all                       { value 1; }
-                            enum permit-all                     { value 2; }
-                            enum none                           { value 3; }
-                            enum read-only-all                  { value 4; }
+                            enum deny-all {
+                                value 1;
+                                description "Deny access to all commands";
+                            }
+                            enum permit-all {
+                                value 2;
+                                description "Allow access to all commands";
+                            }
+                            enum none {
+                                value 3;
+                                description "No action; evaluate the next profile";
+                            }
+                            enum read-only-all {
+                                value 4;
+                                description "Allow read-only access to all commands";
+                            }
                         }
                         default "none";
                         description "Action for non-matching entry";
@@ -850,10 +862,22 @@ submodule nokia-conf-system-security-aaa {
 
                         leaf action {
                             type enumeration {
-                                enum deny                           { value 1; }
-                                enum permit                         { value 2; }
-                                enum none                           { value 3; }
-                                enum read-only                      { value 4; }
+                                enum deny {
+                                    value 1;
+                                    description "Keyword";
+                                }
+                                enum permit {
+                                    value 2;
+                                    description "Keyword";
+                                }
+                                enum none {
+                                    value 3;
+                                    description "No action; evaluate the next entry";
+                                }
+                                enum read-only {
+                                    value 4;
+                                    description "Keyword";
+                                }
                             }
                             default "none";
                             description "Action when a command matches the entry";
@@ -1212,7 +1236,7 @@ submodule nokia-conf-system-security-aaa {
                     leaf console {
                         type boolean;
                         default "true";
-                        description "Allow Bluetooth, console port CLI, SCP/SFTP, SSH, and Telnet CLI access";
+                        description "Allow Bluetooth, console port CLI, SCP/SFTP, SSH CLI, and Telnet CLI access";
                     }
 
                     leaf grpc {

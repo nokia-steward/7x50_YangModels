@@ -92,8 +92,14 @@ submodule nokia-conf-router-twamp-light {
 
                 leaf type {
                     type enumeration {
-                        enum stamp                          { value 1; }
-                        enum twamp-light                    { value 2; }
+                        enum stamp {
+                            value 1;
+                            description "Reflector finds and processes supported STAMP TLVs";
+                        }
+                        enum twamp-light {
+                            value 2;
+                            description "Reflector does not check received PDU";
+                        }
                     }
                     default "twamp-light";
                     description "Processing behavior type for the reflector";

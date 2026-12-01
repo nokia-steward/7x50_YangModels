@@ -1636,7 +1636,7 @@ submodule nokia-conf-qos {
 
                     leaf stat-mode {
                         type types-qos:sap-ingress-policer-stat-mode;
-                        description "Mode of statistics collected by the policer";
+                        description "Statistics collection mode for the SAP ingress policer";
                     }
 
                     leaf mbs {
@@ -8787,7 +8787,7 @@ submodule nokia-conf-qos {
                     leaf stat-mode {
                         type types-qos:egress-policer-stat-mode;
                         default "minimal";
-                        description "Mode of statistics collected by the policer";
+                        description "Statistics collection mode for the SAP egress policer";
                     }
 
                     leaf-list apply-groups {

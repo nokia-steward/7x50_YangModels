@@ -615,7 +615,7 @@ module nokia-oper-admin {
             description "Enter the redundancy context";
 
             action force-switchover {
-                description "Force a switchover to the standby CPM";
+                description "Force a switchover to the standby CPM or CPIOM";
 
                 input {
 
@@ -676,7 +676,7 @@ module nokia-oper-admin {
             } // action force-switchover
 
             action synchronize {
-                description "Synchronize the standby CPM";
+                description "Synchronize the standby CPM or CPIOM";
 
                 input {
 
