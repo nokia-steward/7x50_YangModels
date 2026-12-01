@@ -67,7 +67,7 @@ submodule nokia-conf-svc-ies {
          This specification is supplied `as is', and Nokia makes no warranty,
          either express or implied, as to the use, operation, condition, or performance
          of the specification.";
-    revision "2026-03-13";
+    revision "2026-08-14";
 
     grouping conf-svc-ies {
         list ies {
@@ -5958,9 +5958,18 @@ submodule nokia-conf-svc-ies {
 
                                 leaf route-type {
                                     type enumeration {
-                                        enum static                         { value 1; }
-                                        enum dynamic                        { value 2; }
-                                        enum evpn                           { value 3; }
+                                        enum static {
+                                            value 1;
+                                            description "Host routes created from EVPN ARP or ND entries";
+                                        }
+                                        enum dynamic {
+                                            value 2;
+                                            description "Host routes created from dynamic ARP or ND entries";
+                                        }
+                                        enum evpn {
+                                            value 3;
+                                            description "Host routes created from EVPN entries";
+                                        }
                                     }
                                     description "Type of ARP or ND entries that generate host routes";
                                 }
@@ -7023,13 +7032,13 @@ submodule nokia-conf-svc-ies {
                                     leaf na {
                                         type boolean;
                                         default "false";
-                                        description "Create route based on IA_NA prefix option in relay-reply message";
+                                        description "Create route based on the IA_NA option";
                                     }
 
                                     leaf ta {
                                         type boolean;
                                         default "false";
-                                        description "Create route based on IA_TA prefix option in relay-reply message";
+                                        description "Create route based on IA_TA option";
                                     }
 
                                     container pd {
@@ -7039,7 +7048,7 @@ submodule nokia-conf-svc-ies {
                                         leaf exclude {
                                             type boolean;
                                             default "false";
-                                            description "Create back hole route based on prefix exclude option in relay-reply message";
+                                            description "Create blackhole route based on prefix exclude option";
                                         }
 
                                     } // container pd
@@ -7289,9 +7298,18 @@ submodule nokia-conf-svc-ies {
 
                                 leaf route-type {
                                     type enumeration {
-                                        enum static                         { value 1; }
-                                        enum dynamic                        { value 2; }
-                                        enum evpn                           { value 3; }
+                                        enum static {
+                                            value 1;
+                                            description "Host routes created from EVPN ARP or ND entries";
+                                        }
+                                        enum dynamic {
+                                            value 2;
+                                            description "Host routes created from dynamic ARP or ND entries";
+                                        }
+                                        enum evpn {
+                                            value 3;
+                                            description "Host routes created from EVPN entries";
+                                        }
                                     }
                                     description "Type of ARP or ND entries that generate host routes";
                                 }

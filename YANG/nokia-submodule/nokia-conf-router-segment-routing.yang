@@ -471,8 +471,14 @@ submodule nokia-conf-router-segment-routing {
 
                     leaf type {
                         type enumeration {
-                            enum sr-mpls                        { value 1; }
-                            enum srv6                           { value 2; }
+                            enum sr-mpls {
+                                value 1;
+                                description "SR-MPLS SR type";
+                            }
+                            enum srv6 {
+                                value 2;
+                                description "SRv6 SR type";
+                            }
                         }
                         default "sr-mpls";
                         description "Static policy type";

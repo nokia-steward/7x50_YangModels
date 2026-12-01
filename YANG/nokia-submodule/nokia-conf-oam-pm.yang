@@ -409,7 +409,7 @@ submodule nokia-conf-oam-pm {
                                         type enumeration {
                                             enum auto {
                                                 value -1;
-                                                description "Automatically assigns a test-id";
+                                                description "Automatically assign a test ID";
                                             }
                                         }
                                     }
@@ -492,7 +492,7 @@ submodule nokia-conf-oam-pm {
                                         type enumeration {
                                             enum auto {
                                                 value -1;
-                                                description "Automatically assigns a test-id";
+                                                description "Automatically assign a test ID";
                                             }
                                         }
                                     }
@@ -923,7 +923,7 @@ submodule nokia-conf-oam-pm {
                                         type enumeration {
                                             enum auto {
                                                 value -1;
-                                                description "Automatically assigns a test-id";
+                                                description "Automatically assign a test ID";
                                             }
                                         }
                                     }
@@ -1637,7 +1637,7 @@ submodule nokia-conf-oam-pm {
                                         type enumeration {
                                             enum auto {
                                                 value -1;
-                                                description "Automatically assigns a test-id";
+                                                description "Automatically assign a test ID";
                                             }
                                         }
                                     }

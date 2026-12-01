@@ -98,7 +98,7 @@ submodule nokia-conf-svc-vprn {
          This specification is supplied `as is', and Nokia makes no warranty,
          either express or implied, as to the use, operation, condition, or performance
          of the specification.";
-    revision "2026-03-13";
+    revision "2026-11-13";
 
     grouping conf-svc-vprn {
         list vprn {
@@ -163,8 +163,14 @@ submodule nokia-conf-svc-vprn {
 
             leaf fib-priority {
                 type enumeration {
-                    enum standard                       { value 1; }
-                    enum high                           { value 2; }
+                    enum standard {
+                        value 1;
+                        description "Standard FIB priority for routing instances";
+                    }
+                    enum high {
+                        value 2;
+                        description "High FIB priority for routing instances";
+                    }
                 }
                 default "standard";
                 description "FIB priority for VPRN BGP routes";
@@ -9620,7 +9626,7 @@ submodule nokia-conf-svc-vprn {
                             leaf port {
                                 type types-qos:tcp-udp-match-port;
                                 default "49";
-                                description "TCP port ID on which to contact TACACS+ server";
+                                description "TCP port to communicate with the TACACS+ server";
                             }
 
                             leaf secret {
@@ -9711,7 +9717,7 @@ submodule nokia-conf-svc-vprn {
                                 range "1..65535";
                             }
                             default "1812";
-                            description "UDP port number on which to contact RADIUS server";
+                            description "UDP port to communicate with the RADIUS server";
                         }
 
                         leaf use-default-template {
@@ -9778,14 +9784,14 @@ submodule nokia-conf-svc-vprn {
                                 type types-sros:encrypted-leaf {
                                     length "1..115";
                                 }
-                                description "Secret key to access the RADIUS server";
+                                description "Secret key for RADIUS over UDP";
                             }
 
                             leaf tls-client-profile {
                                 type leafref {
                                     path "../../../../../../../system/security/tls/client-tls-profile/client-profile-name";
                                 }
-                                description "TLS client profile for the RADIUS server";
+                                description "TLS profile for RADIUS over TLS";
                             }
 
                             leaf-list apply-groups {
@@ -16349,9 +16355,18 @@ submodule nokia-conf-svc-vprn {
 
                                 leaf route-type {
                                     type enumeration {
-                                        enum static                         { value 1; }
-                                        enum dynamic                        { value 2; }
-                                        enum evpn                           { value 3; }
+                                        enum static {
+                                            value 1;
+                                            description "Host routes created from EVPN ARP or ND entries";
+                                        }
+                                        enum dynamic {
+                                            value 2;
+                                            description "Host routes created from dynamic ARP or ND entries";
+                                        }
+                                        enum evpn {
+                                            value 3;
+                                            description "Host routes created from EVPN entries";
+                                        }
                                     }
                                     description "Type of ARP or ND entries that generate host routes";
                                 }
@@ -21743,13 +21758,13 @@ submodule nokia-conf-svc-vprn {
                                     leaf na {
                                         type boolean;
                                         default "false";
-                                        description "Create route based on IA_NA prefix option in relay-reply message";
+                                        description "Create route based on the IA_NA option";
                                     }
 
                                     leaf ta {
                                         type boolean;
                                         default "false";
-                                        description "Create route based on IA_TA prefix option in relay-reply message";
+                                        description "Create route based on IA_TA option";
                                     }
 
                                     container pd {
@@ -21759,7 +21774,7 @@ submodule nokia-conf-svc-vprn {
                                         leaf exclude {
                                             type boolean;
                                             default "false";
-                                            description "Create back hole route based on prefix exclude option in relay-reply message";
+                                            description "Create blackhole route based on prefix exclude option";
                                         }
 
                                     } // container pd
@@ -22009,9 +22024,18 @@ submodule nokia-conf-svc-vprn {
 
                                 leaf route-type {
                                     type enumeration {
-                                        enum static                         { value 1; }
-                                        enum dynamic                        { value 2; }
-                                        enum evpn                           { value 3; }
+                                        enum static {
+                                            value 1;
+                                            description "Host routes created from EVPN ARP or ND entries";
+                                        }
+                                        enum dynamic {
+                                            value 2;
+                                            description "Host routes created from dynamic ARP or ND entries";
+                                        }
+                                        enum evpn {
+                                            value 3;
+                                            description "Host routes created from EVPN entries";
+                                        }
                                     }
                                     description "Type of ARP or ND entries that generate host routes";
                                 }
@@ -24039,15 +24063,42 @@ submodule nokia-conf-svc-vprn {
 
                     leaf application {
                         type enumeration {
-                            enum telnet                         { value 1; }
-                            enum ssh                            { value 3; }
-                            enum snmptrap                       { value 6; }
-                            enum ping                           { value 8; }
-                            enum traceroute                     { value 9; }
-                            enum ntp                            { value 12; }
-                            enum cflowd                         { value 13; }
-                            enum ptp                            { value 23; }
-                            enum icmp-error                     { value 29; }
+                            enum telnet {
+                                value 1;
+                                description "Telnet packets";
+                            }
+                            enum ssh {
+                                value 3;
+                                description "SSH packets";
+                            }
+                            enum snmptrap {
+                                value 6;
+                                description "SNMP trap packets";
+                            }
+                            enum ping {
+                                value 8;
+                                description "ICMP Echo Reply messages";
+                            }
+                            enum traceroute {
+                                value 9;
+                                description "Traceroute reply messages";
+                            }
+                            enum ntp {
+                                value 12;
+                                description "NTP packets";
+                            }
+                            enum cflowd {
+                                value 13;
+                                description "Cflowd packets";
+                            }
+                            enum ptp {
+                                value 23;
+                                description "PTP packets";
+                            }
+                            enum icmp-error {
+                                value 29;
+                                description "ICMP error messages";
+                            }
                         }
                         description "Application that sets the source IPv4 address";
                     }
@@ -24099,15 +24150,42 @@ submodule nokia-conf-svc-vprn {
 
                     leaf application {
                         type enumeration {
-                            enum telnet                         { value 14; }
-                            enum snmptrap                       { value 18; }
-                            enum ping                           { value 20; }
-                            enum traceroute                     { value 21; }
-                            enum cflowd                         { value 25; }
-                            enum ntp                            { value 26; }
-                            enum icmp6-error                    { value 30; }
-                            enum ssh                            { value 33; }
-                            enum ptp                            { value 34; }
+                            enum telnet {
+                                value 14;
+                                description "Telnet packets";
+                            }
+                            enum snmptrap {
+                                value 18;
+                                description "SNMP trap packets";
+                            }
+                            enum ping {
+                                value 20;
+                                description "ICMPv6 Echo Reply messages";
+                            }
+                            enum traceroute {
+                                value 21;
+                                description "Traceroute reply messages";
+                            }
+                            enum cflowd {
+                                value 25;
+                                description "Cflowd packets";
+                            }
+                            enum ntp {
+                                value 26;
+                                description "NTP packets";
+                            }
+                            enum icmp6-error {
+                                value 30;
+                                description "ICMPv6 error messages";
+                            }
+                            enum ssh {
+                                value 33;
+                                description "SSH packets";
+                            }
+                            enum ptp {
+                                value 34;
+                                description "PTP packets";
+                            }
                         }
                         description "Application that sets the source IPv6 address";
                     }

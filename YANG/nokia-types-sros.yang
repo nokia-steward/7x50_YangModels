@@ -1656,7 +1656,7 @@ module nokia-types-sros {
         type enumeration {
             enum be {
                 value 0;
-                description "Best effort";
+                description "Best Effort";
             }
             enum l2 {
                 value 1;
@@ -1664,7 +1664,7 @@ module nokia-types-sros {
             }
             enum af {
                 value 2;
-                description "Assured forwarding (assured)";
+                description "Assured Forwarding (assured)";
             }
             enum l1 {
                 value 3;
@@ -1676,7 +1676,7 @@ module nokia-types-sros {
             }
             enum ef {
                 value 5;
-                description "Expedited forwarding (high priority)";
+                description "Expedited Forwarding (high priority)";
             }
             enum h1 {
                 value 6;
@@ -1684,7 +1684,7 @@ module nokia-types-sros {
             }
             enum nc {
                 value 7;
-                description "Network control (high priority)";
+                description "Network Control (high priority)";
             }
         }
         description "Specifies different Forwarding Classes (FC).";

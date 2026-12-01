@@ -1169,7 +1169,7 @@ module nokia-oper-perform {
                 } // container user-list-import
 
                 action resources {
-                    description "Display Defender Mitigation System resources";
+                    description "Display DMS resources";
 
                     input {
 
@@ -1272,17 +1272,14 @@ module nokia-oper-perform {
 
                                 leaf flow-state {
                                     type enumeration {
-                                        enum any {
-                                            value 0;
-                                            description "Include all flows";
-                                        }
+                                        enum any                            { value 0; }
                                         enum active {
                                             value 1;
-                                            description "Include only active flows";
+                                            description "Include only active flows.";
                                         }
                                         enum closed {
                                             value 2;
-                                            description "Include only closed flows";
+                                            description "Include only closed flows.";
                                         }
                                     }
                                     default "any";
@@ -1312,11 +1309,11 @@ module nokia-oper-perform {
                                     type enumeration {
                                         enum standard {
                                             value 0;
-                                            description "Display the standard output";
+                                            description "Display standard output.";
                                         }
                                         enum count {
                                             value 1;
-                                            description "Display the total count only";
+                                            description "Display total count only.";
                                         }
                                     }
                                     default "standard";
@@ -1383,17 +1380,14 @@ module nokia-oper-perform {
 
                                 leaf source-state {
                                     type enumeration {
-                                        enum any {
-                                            value 0;
-                                            description "Include all sources";
-                                        }
+                                        enum any                            { value 0; }
                                         enum active {
                                             value 1;
-                                            description "Include only active tracked sources";
+                                            description "Include only active tracked sources.";
                                         }
                                         enum closed {
                                             value 2;
-                                            description "Include only closed tracked sources";
+                                            description "Include only closed tracked sources.";
                                         }
                                         enum dynamic-block {
                                             value 3;
@@ -1432,11 +1426,11 @@ module nokia-oper-perform {
                                     type enumeration {
                                         enum standard {
                                             value 0;
-                                            description "Display the standard output";
+                                            description "Display standard output.";
                                         }
                                         enum count {
                                             value 1;
-                                            description "Display the total count only";
+                                            description "Display total count only.";
                                         }
                                     }
                                     default "standard";

@@ -528,7 +528,7 @@ submodule nokia-state-svc-vprn-vdo-if {
 
                     leaf fcc-min-duration {
                         type uint32 {
-                            range "1..100000";
+                            range "0..100000";
                         }
                         units "milliseconds";
                         description
@@ -538,7 +538,7 @@ submodule nokia-state-svc-vprn-vdo-if {
 
                     leaf audio-reorder {
                         type uint32 {
-                            range "1..100000";
+                            range "0..100000";
                         }
                         units "milliseconds";
                         description

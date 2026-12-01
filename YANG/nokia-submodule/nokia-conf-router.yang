@@ -208,8 +208,14 @@ submodule nokia-conf-router {
 
             leaf fib-priority {
                 type enumeration {
-                    enum standard                       { value 1; }
-                    enum high                           { value 2; }
+                    enum standard {
+                        value 1;
+                        description "Standard FIB priority for routing instances";
+                    }
+                    enum high {
+                        value 2;
+                        description "High FIB priority for routing instances";
+                    }
                 }
                 default "standard";
                 description "FIB priority for VPRN BGP routes";
@@ -3648,9 +3654,18 @@ submodule nokia-conf-router {
 
                                 leaf route-type {
                                     type enumeration {
-                                        enum static                         { value 1; }
-                                        enum dynamic                        { value 2; }
-                                        enum evpn                           { value 3; }
+                                        enum static {
+                                            value 1;
+                                            description "Host routes created from EVPN ARP or ND entries";
+                                        }
+                                        enum dynamic {
+                                            value 2;
+                                            description "Host routes created from dynamic ARP or ND entries";
+                                        }
+                                        enum evpn {
+                                            value 3;
+                                            description "Host routes created from EVPN entries";
+                                        }
                                     }
                                     description "Type of ARP or ND entries that generate host routes";
                                 }
@@ -4350,9 +4365,18 @@ submodule nokia-conf-router {
 
                                 leaf route-type {
                                     type enumeration {
-                                        enum static                         { value 1; }
-                                        enum dynamic                        { value 2; }
-                                        enum evpn                           { value 3; }
+                                        enum static {
+                                            value 1;
+                                            description "Host routes created from EVPN ARP or ND entries";
+                                        }
+                                        enum dynamic {
+                                            value 2;
+                                            description "Host routes created from dynamic ARP or ND entries";
+                                        }
+                                        enum evpn {
+                                            value 3;
+                                            description "Host routes created from EVPN entries";
+                                        }
                                     }
                                     description "Type of ARP or ND entries that generate host routes";
                                 }
